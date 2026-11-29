@@ -1,0 +1,76 @@
+.gift-page { align-content: center; justify-items: center; gap: 36px; text-align: center; }
+
+.gift {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  animation: bob 2s ease-in-out infinite;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+  transition: transform 0.6s;
+}
+.gift:hover { transform: scale(1.06); }
+
+.gift .body,
+.gift .lid {
+  position: absolute;
+  border: 1px solid rgba(190, 255, 215, 0.35);
+  border-radius: 6px;
+}
+.gift .body {
+  left: 12px; right: 12px; bottom: 0; height: 104px;
+  background: linear-gradient(#2f7a58, #1d5039);
+  transition: box-shadow 0.8s;
+}
+.gift .lid {
+  left: 0; right: 0; top: 12px; height: 46px;
+  background: linear-gradient(#3b9068, #256a49);
+  z-index: 2;
+  transition: transform 0.9s ease, opacity 0.9s ease;
+}
+/* gold ribbon */
+.gift .body::after,
+.gift .lid::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 24px;
+  transform: translateX(-50%);
+  background: linear-gradient(#ecd985, #c9a948);
+}
+/* bow */
+.bow { position: absolute; top: -20px; left: 50%; width: 50px; height: 24px; transform: translateX(-50%); z-index: 3; }
+.bow::before, .bow::after {
+  content: "";
+  position: absolute; top: 0;
+  width: 24px; height: 24px;
+  border: 5px solid #ecd985;
+  border-radius: 50% 50% 0 50%;
+}
+.bow::before { left: 0; transform: rotate(-20deg); }
+.bow::after { right: 0; transform: scaleX(-1) rotate(-20deg); }
+
+.hint { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85; }
+
+/* opened */
+.gift.open { animation: none; }
+.gift.open .lid { transform: translateY(-80px) rotate(-14deg); opacity: 0; }
+.gift.open .body { box-shadow: 0 0 60px 24px rgba(190, 255, 215, 0.55); }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* background like the video: dark with a soft glow behind the gift */
+.page.gift-page { background: linear-gradient(180deg, #0b1d22, #050d10); }
+.glow {
+  position: absolute; left: 50%; top: 52%; width: min(520px, 90vw); height: 260px;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(130, 235, 175, 0.5), transparent);
+  filter: blur(30px); animation: pulse 3s ease-in-out infinite;
+}
+.gift-page > *:not(.glow) { position: relative; z-index: 2; }
+@keyframes pulse { 50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.1); } }
